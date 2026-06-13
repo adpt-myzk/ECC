@@ -55,7 +55,7 @@ function runTests() {
   // 1. Passes through input on stdout
   (test('passes through input on stdout', () => {
     const input = {
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-4-6',
       usage: { input_tokens: 100, output_tokens: 50 },
     };
     const inputStr = JSON.stringify(input);
@@ -68,7 +68,7 @@ function runTests() {
   (test('creates metrics file when given valid usage data', () => {
     const tmpHome = makeTempDir();
     const input = {
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-4-6',
       usage: { input_tokens: 1000, output_tokens: 500 },
     };
     const result = runScript(input, withTempHome(tmpHome));
@@ -114,7 +114,7 @@ function runTests() {
   // 5. Handles missing usage fields gracefully
   (test('handles missing usage fields gracefully', () => {
     const tmpHome = makeTempDir();
-    const input = { model: 'claude-sonnet-4-20250514' };
+    const input = { model: 'claude-sonnet-4-6' };
     const inputStr = JSON.stringify(input);
     const result = runScript(input, withTempHome(tmpHome));
     assert.strictEqual(result.code, 0, `Expected exit code 0, got ${result.code}`);
